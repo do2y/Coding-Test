@@ -1,18 +1,18 @@
 function solution(arr) {
-
-    function lcm(a, b) {
-        return (a * b) / gcd(a, b);
-    }
-     
-    function gcd(a,b) {
-        while (b !== 0) {
-            [a, b] = [b, a % b];
+    arr.sort((a,b) => a - b);
+    
+    let a = arr[0];
+    
+    for (let i=1; i<arr.length; i++) {
+        const b = arr[i];
+        
+        for (let j=1; j<=b; j++) {
+            if (a * j % b === 0) {
+                a *= j;
+                break;
+            }
         }
-        return a;
     }
     
-    return arr.reduce((acc, cur) => lcm(acc, cur));
-    
+    return a;
 }
-
-
