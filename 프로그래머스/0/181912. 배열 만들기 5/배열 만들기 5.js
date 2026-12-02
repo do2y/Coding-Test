@@ -1,8 +1,5 @@
 function solution(intStrs, k, s, l) {
-    const transformedArr = intStrs.map(str => {
-        str = str.slice(s, s+l);
-        return Number(str);
-    });
-    
-    return transformedArr.filter(v => v > k);
+    return intStrs
+        .map(str => Number(str.slice(s, s + l)))
+        .filter(num => num > k);
 }
