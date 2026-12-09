@@ -11,16 +11,20 @@ function solution(order) {
         if (front === targetBox) {
             belt.pop();
             canLoadCount++;
-        } else if (front < targetBox) {
+        } 
+        else if (front < targetBox) {
             while (front !== targetBox) {
                 subBelt.push(belt.pop());
                 front = belt[belt.length - 1];
             }
+            
             belt.pop();
             canLoadCount++;
-        } else if (subBelt[subBelt.length - 1] === targetBox) {
+            
+        } 
+        else if (subBelt[subBelt.length - 1] === targetBox) {
             subBelt.pop();
-            canLoadCount++;
+            canLoadCount++;  
         } else {
             break;
         }
