@@ -1,33 +1,23 @@
 function solution(order) {
-
-    let canLoadCount = 0;  
-    const belt = Array.from({length: order.length}, (_, i) => order.length - i);
+    let canLoadCount = 0;
+    let nextBox = 1;
     const subBelt = [];
 
-    for (let i = 0; i < order.length; i++) {
-        const targetBox = order[i];
-        let front = belt[belt.length - 1];   
-   
-        if (front === targetBox) {
-            belt.pop();
-            canLoadCount++;
-        } 
-        else if (front < targetBox) {
-            while (front !== targetBox) {
-                subBelt.push(belt.pop());
-                front = belt[belt.length - 1];
-            }
-            
-            belt.pop();
-            canLoadCount++;
-            
-        } 
-        else if (subBelt[subBelt.length - 1] === targetBox) {
+    for (const targetBox of order) {
+        while (nextBox < targetBox) {
+            subBelt.push(nextBox);
+            nextBox++;
+        }
+
+        if (nextBox === targetBox) {
+            nextBox++;
+        } else if (subBelt[subBelt.length - 1] === targetBox) {
             subBelt.pop();
-            canLoadCount++;  
         } else {
             break;
         }
+
+        canLoadCount++;
     }
 
     return canLoadCount;
